@@ -1,0 +1,69 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "guiltyor-not",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "inline": true,
+        "entry": "splash.html"
+      },
+      "game": {
+        "entry": "game.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "permissions": {
+    "reddit": {
+      "enable": true,
+      "asUser": ["SUBMIT_COMMENT"]
+    }
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Create a new post",
+        "description": "guiltyor-not",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-create"
+      },
+      {
+        "label": "Passer au jour suivant (Guilty)",
+        "description": "Avance l'affaire du jour pour tester plusieurs journées",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/next-day"
+      },
+      {
+        "label": "Publier le récap du jour (Guilty)",
+        "description": "Publie le verdict final et le meilleur argument de la veille",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/publish-daily-results"
+      }
+    ]
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install"
+  },
+  "scheduler": {
+    "tasks": {
+      "daily-results": {
+        "endpoint": "/internal/scheduler/daily-results",
+        "cron": "10 5 * * *"
+      }
+    }
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch"
+  },
+  "dev": {
+    "subreddit": "guiltyor_not_dev"
+  }
+}

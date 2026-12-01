@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="stylesheet" type="text/css" href="game.css" />
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, width=device-width, height=device-height, user-scalable=0"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="full-screen" content="yes" />
+    <meta name="x5-fullscreen" content="true" />
+    <meta name="360-fullscreen" content="true" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Guilty or Not</title>
+  </head>
+  <body>
+    <button class="lang-switch" id="lang-switch">EN</button>
+    <div class="scene-wrap" id="scene-wrap">
+      <div class="scene-photos">
+        <img class="scene-photo active" id="photo-judge" src="/scenes/judge.jpg" alt="" />
+        <img class="scene-photo" id="photo-plaintiff" src="/scenes/plaintiff.jpg" alt="" />
+        <img class="scene-photo" id="photo-defense" src="/scenes/defense.jpg" alt="" />
+      </div>
+      <div class="scene-flash" id="scene-flash"></div>
+      <div class="scene-vignette"></div>
+    </div>
+
+    <div class="entrance" id="entrance-screen">
+      <p class="entrance-text" id="entrance-text">Tap the screen to enter the courtroom.</p>
+    </div>
+
+    <main class="courtroom hidden" id="courtroom-ui">
+      <header class="dialog-box case-header" id="case-header">
+        <span class="dialog-tab" id="case-number">Case #—</span>
+        <p class="dialog-text" id="facts"></p>
+        <p class="case-credit hidden" id="case-credit"></p>
+        <button class="retry-button hidden" id="btn-retry">Retry</button>
+        <button class="moderate-link hidden" id="btn-moderate">Review submitted cases</button>
+      </header>
+
+      <section class="dialog-box plea-caption hidden" id="plea-caption">
+        <span class="dialog-tab" id="plea-label"></span>
+        <p class="dialog-text" id="plea-text"></p>
+        <button class="continue-button hidden" id="btn-continue"></button>
+      </section>
+
+      <section class="result-card hidden" id="result-screen">
+        <p class="result-lead" id="result-lead"></p>
+        <p class="result-eta" id="result-eta"></p>
+        <p class="result-identity" id="result-identity"></p>
+
+        <div class="reason-block" id="reason-block">
+          <label class="reason-label" for="reason-input" id="reason-label">Your reasoning</label>
+          <textarea
+            class="reason-input"
+            id="reason-input"
+            maxlength="2000"
+            placeholder="Why did you rule this way?"
+          ></textarea>
+          <button class="publish-button" id="btn-publish" disabled>
+            Post to the comments
+          </button>
+        </div>
+        <p class="reason-confirmation hidden" id="reason-confirmation">
+          Your verdict has been posted to the comments.
+        </p>
+
+        <p class="result-next" id="result-next">Come back tomorrow for the next case.</p>
+
+        <div class="leaderboard hidden" id="leaderboard">
+          <p class="leaderboard-title" id="leaderboard-title">🏆 Longest streaks</p>
+          <ol class="leaderboard-list" id="leaderboard-list"></ol>
+        </div>
+
+        <button class="propose-link" id="btn-propose">Submit a case →</button>
+      </section>
+
+      <nav class="verdict-bar hidden" id="verdict-bar">
+        <button class="verdict-button verdict-button--guilty" id="btn-guilty">
+          Guilty
+        </button>
+        <button class="verdict-button verdict-button--not-guilty" id="btn-not-guilty">
+          Not<br />guilty
+        </button>
+      </nav>
+    </main>
+    <script type="module" src="game.ts" defer></script>
+  </body>
+</html>

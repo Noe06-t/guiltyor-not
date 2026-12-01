@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="stylesheet" type="text/css" href="splash.css" />
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, width=device-width, height=device-height, user-scalable=0"
+    />
+    <title>Guilty or Not</title>
+  </head>
+  <body class="app">
+    <button class="lang-switch" id="lang-switch">EN</button>
+    <div class="folder">
+      <div class="folder-tab" id="folder-tab">Case File</div>
+      <div class="folder-body">
+        <div class="stamp">
+          <span class="stamp-line">GUILTY</span>
+          <span class="stamp-line stamp-line--or">or NOT</span>
+        </div>
+        <p class="case-number" id="case-number">Case #—</p>
+        <p class="tagline" id="tagline">Two pleas. One gavel. Your verdict.</p>
+      </div>
+    </div>
+    <div class="action">
+      <button class="start-button" id="start-button">New Case</button>
+    </div>
+    <footer class="footer">
+      <div class="docs-link" tabindex="0" id="docs-link">Docs</div>
+      <span class="divider">|</span>
+      <div class="docs-link" tabindex="0" id="playtest-link">r/Devvit</div>
+      <span class="divider">|</span>
+      <div class="docs-link" tabindex="0" id="discord-link">Discord</div>
+    </footer>
+    <script type="module" src="splash.ts" defer></script>
+  </body>
+</html>
